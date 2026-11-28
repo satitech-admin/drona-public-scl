@@ -1,1 +1,1 @@
-logo.webp is an 80px optimized version of the school-supplied crest. Hero uses illustrative classroom stock video from https://www.pexels.com/video/children-studying-856355/ with a poster fallback. External playback is not yet verified. Replace with approved campus footage if available.
+School crest asset: logo.webp. Hero stock footage: Max Fischer / Pexels https://www.pexels.com/video/person-teaching-the-students-5200024/ . External MP4 playback requires browser verification. Poster fallback retained.
