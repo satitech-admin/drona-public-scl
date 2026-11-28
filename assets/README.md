@@ -1,0 +1,1 @@
+Place an approved school video at school-hero.mp4 and original school crest at logo.jpg. Current hero has an illustrative poster fallback. WhatsApp number is based on existing school telephone and requires confirmation. Stock photos are illustrative. No database is configured.
