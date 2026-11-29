@@ -1,0 +1,15 @@
+(()=>{'use strict';
+const main=document.querySelector('main');if(!main||!('IntersectionObserver'in window))return;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');if(reduce.matches)return;
+const selectors=['.ed-heading','.section-head','.ed-copy','.about-copy','.about-photo','.ed-photo','.ed-emblem','.ed-card','.program-card','.feature-card','.news-card','.life-card','.gallery-item','.ed-gallery-button','.service-photo','.ed-stats > div','.facts > .fact','.ed-duo > article','.ed-timeline > article','.learn-tabs','.resource-list > article','.admission-steps > li','.form-card','.service-form:not(.form-card .service-form)','.ed-faq > details','.map-wrap','.video-preview','.photo-marquee','.service-filters','.life-filters','.event-switch','.ed-section > .container > .actions','.ed-section > .container > p','.ed-section > .container > .btn','.ed-section > .container > .ed-link','.ed-split > div:not(.ed-copy):not(.ed-photo):not(.ed-emblem):not(.form-card):not(.map-wrap)','.pagehero .container > div','.pagehero .container > figure'];
+const candidates=new Set(main.querySelectorAll(selectors.join(',')));
+main.querySelectorAll('section:not(.hero)').forEach(s=>{if(![...candidates].some(e=>s.contains(e))){const c=s.querySelector('.container');if(c)candidates.add(c)}});
+const nodes=[...candidates].filter(e=>!e.closest('.hero,dialog,.ticker,.photo-marquee > div')&&!([...candidates].some(p=>p!==e&&p.contains(e))));
+const reveal=e=>{observer.unobserve(e);e.classList.remove('motion-wait');e.classList.add('motion-enter');const done=()=>{e.classList.remove('motion-enter');e.removeEventListener('animationend',done)};e.addEventListener('animationend',done);setTimeout(done,1200)};
+const observer=new IntersectionObserver(entries=>entries.forEach(x=>{if(x.isIntersecting)reveal(x.target)}),{threshold:0,rootMargin:'0px 0px -24px 0px'});
+const groups=new Map();nodes.forEach(e=>{const rect=e.getBoundingClientRect();if(!rect.width||!rect.height||rect.top<window.innerHeight||e.closest('[hidden]'))return;
+const parent=e.parentElement;const n=groups.get(parent)||0;groups.set(parent,n+1);
+let kind='up';if(e.matches('.ed-photo,.about-photo,.pagehero figure'))kind='left';else if(e.matches('.ed-copy,.about-copy'))kind='right';else if(e.matches('.ed-card,.program-card,.feature-card,.news-card,.life-card,.gallery-item,.ed-gallery-button,.service-photo,.ed-stats > div,.fact,.ed-duo > article'))kind='scale';
+e.dataset.scrollMotion=kind;e.style.setProperty('--motion-delay',Math.min(n%4*65,195)+'ms');e.classList.add('motion-wait');observer.observe(e)});
+const release=()=>{observer.disconnect();nodes.forEach(e=>e.classList.remove('motion-wait','motion-enter'))};if(reduce.addEventListener)reduce.addEventListener('change',e=>{if(e.matches)release()});window.addEventListener('beforeprint',release);window.addEventListener('pageshow',e=>{if(e.persisted)release()});document.addEventListener('focusin',e=>{const el=e.target.closest('.motion-wait');if(el)reveal(el)});
+})();
