@@ -13,7 +13,7 @@ A modern, mobile-responsive website for **Dronas Public School**, Sadar / Badora
 - Gallery filters and enquiry form (opens the visitor's email application; no form submissions are stored)
 - Google Maps embedded school-location search, full-map link and one-click directions
 - Facebook: https://www.facebook.com/DpsBetul/
-- Instagram: https://www.instagram.com/dps_kids_betul/
+- Instagram: https://www.instagram.com/dpsbetul/
 - Phone: +91 94250 02703 | Email: dpsbetul@gmail.com
 
 ## Live Site & Deployment
